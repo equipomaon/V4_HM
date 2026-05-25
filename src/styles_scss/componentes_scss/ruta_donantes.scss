@@ -1,0 +1,747 @@
+@use '../base_scss/variables' as *;
+@use '../base_scss/responsive.scss' as *;
+
+// Colores de la paleta de tu imagen
+$color-perro-fondo: #f6ddc1; // Beige suave
+$color-gato-fondo: #fca198;  // Salmón/Coral pastel
+$color-texto-oscuro: #111111;
+
+
+
+$color-texto-oscuro: #111111;
+$color-coral: #f2514d;
+$font-arlon: 'Arlon', sans-serif;
+
+.donantes_layout-pagina__seccion_uno {
+
+    width: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    .donantes_padre_contendor_home_seccion_header {
+        width: 100%; // Cambiado a 100% para que la imagen pueda tocar los bordes en tablet
+        display: flex;
+        flex-direction: column; 
+        margin-bottom: 60px;
+        gap: 40px;
+
+        // DISEÑO ESCRITORIO (Desde 1030px)
+        @media (min-width: 1030px) {
+            flex-direction: row;
+            width: 100%;
+            max-width: 1300px;
+            align-items: center;
+            gap: 60px;
+           
+            margin-top: 120px;
+            margin-left: 64px;
+        }
+    }
+}
+
+/* --- CONTENEDOR DE IMAGEN --- */
+.donantes_home_seccion_header__imagen-contenedor {
+    width: 100%; // Ocupa todo el ancho en Tablet/Móvil
+    
+    @media (min-width: 1030px) {
+        flex: 1;
+    }
+
+    .donantes_imagen_principal {
+        width: 100%;
+        max-width: 1200px;
+
+       // height: auto; // Esto garantiza que la foto se vea COMPLETA según su proporción original
+        max-height: 710px;
+        display: block; 
+        object-fit: contain; // Asegura que no se corte nada de la imagen
+        margin-top: 70px;
+
+        @include para-tablet-horizontal{
+             border-radius: 12px;
+           
+        }
+        
+        @include para-escritorio{
+            border-radius: 12px;
+            object-fit: cover; // En escritorio sí podemos usar cover si queremos una altura fija
+            //height: 550px; 
+            margin-top: 30px;
+            border: 1px solid red;
+        }
+       
+    }
+}
+
+/* --- CONTENEDOR DE TEXTO --- */
+.donantes_home_seccion_header__texto-infromativo {
+    width: 100%;
+    padding: 0 20px; // Padding lateral para que el texto no toque los bordes en móvil/tablet
+    box-sizing: border-box;
+    
+    @media (min-width: 1030px) {
+        flex: 1;
+        padding: 0;
+        text-align: left;
+    }
+
+    .donantes_contenido_texto {
+
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        max-width: 700px; // Evita que el texto sea demasiado ancho en tablets grandes
+        margin: 0 auto;
+
+        @media (min-width: 1030px) {
+            max-width: 100%;
+            margin: 0;
+        }
+
+        .donantes_titulo_principal {
+            font-family: $font-arlon;
+            font-size: 2.2rem;
+            font-weight: 100;
+            line-height: 1.1;
+            color: $color-texto-oscuro;
+            margin: 0;
+            
+             //tipografia Arlon Bold según la imagen de Figma
+            font-family: 'Arlon', sans-serif; 
+            font-weight: 400 !important; 
+            color: #000;
+            margin: 0;
+            text-align: left;
+
+            // --- MÓVIL (Escalado para que no sea tan gigante en pantallas pequeñas) ---
+            // font-size: 40px; 
+            //line-height: 34px;
+            line-height: 1.3;     // Más espacio entre líneas
+            margin-bottom: 40px;  // Más espacio hacia el párrafo descriptivo
+
+            @media (min-width: 1030px) {
+                font-size: 48px;
+                
+            }
+        } 
+
+        .donantes_descripcion {
+            font-family: $font-arlon;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #333;
+        }
+    }
+}
+
+/* --- ESTADÍSTICAS (Stats) --- */
+.donantes_stats_contenedor {
+    display: grid;
+    grid-template-columns: 1fr 1fr; // Siempre 2 columnas como en tu imagen de tablet
+    gap: 20px;
+    margin-top: 10px;
+    text-align: left; // Alineación a la izquierda para los números
+
+    @media (max-width: 480px) {
+        grid-template-columns: 1fr; // Solo en teléfonos muy pequeños se pone en 1 columna
+    }
+
+    .donantes_stat_item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .donantes_stat_numero {
+        display: flex;
+        flex-direction: column;
+        font-family: $font-arlon;
+        
+        strong { 
+            font-size: 2.8rem; 
+            font-weight: 200;
+            color: $color-texto-oscuro;
+            line-height: 1;
+        }
+        span { 
+            font-size: 1.6rem;
+            color: $color-texto-oscuro;
+            font-weight: 500;
+        }
+    }
+
+    .donantes_stat_descripcion {
+        font-family: $font-arlon;
+        font-size: 0.95rem;
+        color: #555;
+        line-height: 1.3;
+        margin: 0;
+    }
+}
+
+/* --- BANNER ANIMADO --- */
+.donantes_banner_infinito {
+    width: 100%;
+    border-top: 1px solid #f0f0f0;
+    padding: 40px 0;
+    margin-top: 20px;
+
+    .donantes_banner_track {
+        display: flex;
+        gap: 50px;
+        animation: scrollIzquierda 30s linear infinite;
+        
+        span {
+            font-size: 2.2rem;
+            color: $color-coral;
+            white-space: nowrap;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+    }
+}
+
+@keyframes scrollIzquierda {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+}
+
+.donantes_stats_contenedor {
+    font-family: 'Arlon', sans-serif;
+     font-size: 1.3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    color: #333;
+
+    @include para-movil {
+        grid-template-columns: 1fr;
+    }
+
+    .donantes_stat_numero {
+        display: flex;
+        flex-direction: column;
+        strong { font-size: 3rem; font-weight: 700; }
+        span { font-size: 1.8rem; }
+    }
+
+    .donantes_stat_descripcion {
+        font-size: 0.85rem;
+        color: #333;
+         font-size: 1.1rem;
+    }
+}
+
+// Ajustes responsivos finales para el banner
+@include para-movil {
+    .donantes_banner_infinito {
+        padding: 15px 0;
+        .donantes_banner_track span {
+            font-size: 1.8rem;
+        }
+    }
+}
+
+
+.donantes_layout-pagina__seccion_dos {
+    width: 100%;
+    padding: 80px 0;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+
+    .padre_contenedor_donantes_seccion_dos {
+        max-width: 1200px;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* --- ENCABEZADO --- */
+.donantes_seccion_dos__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 50px;
+    text-align: center;
+
+    .donantes_seccion_dos__icono-decorativo {
+        width: 60px;
+        height: 60px;
+        background-color: #d1c4e9; // Tono morado pastel de la referencia
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .donantes_seccion_dos__titulo {
+        //font-size: 2.8rem;
+        //font-weight: 700;
+        //color: $color-texto-oscuro;
+        //margin: 0;
+
+         margin: 0;
+        font-family: 'Arlon', sans-serif;
+        font-size: 2.5rem;   // Los 40px del diseño
+        font-weight: 40;     // Usa arlon-bold.ttf
+        line-height: 1.2;
+        letter-spacing: -0.02em; // Sugerencia de tu reset para Arlon
+        color: #000;
+    }
+}
+
+/* --- GRID DE TARJETAS --- */
+.donantes_cards_grid {
+
+    display: grid;
+    grid-template-columns: 1fr 1fr; // Dos columnas a los lados
+    gap: 40px;
+    width: 80%;
+
+    
+    font-family: 'Arlon', sans-serif;
+    font-size: 2.5rem;   // Los 40px del diseño
+    font-weight: 40;     // Usa arlon-bold.ttf
+    line-height: 1.2;
+    letter-spacing: -0.02em; // Sugerencia de tu reset para Arlon
+    color: #000;
+
+    @include para-movil {
+        grid-template-columns: 1fr; // Una sola columna en móvil
+        gap: 30px;
+    }
+}
+
+/* --- ESTILO BASE TARJETAS --- */
+.donantes_card {
+    background-color: #ffffff;
+    border-radius: 32px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    // BORDE: Cambiado a un gris muy suave o transparente para que luzca la sombra
+    border: 1px solid rgba(0, 0, 0, 0.05); 
+
+    // SOMBRA: Más visible pero suave (multi-capa)
+    box-shadow: 
+    0 1px 2px rgba(0,0,0,0.05), 
+    0 4px 8px rgba(0,0,0,0.05), 
+    0 16px 32px rgba(0,0,0,0.05), 
+    0 32px 64px rgba(0,0,0,0.05);
+
+    
+
+    &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    // Parte Superior (Contenedor Silueta)
+    &__top {
+        height: 240px;
+        background-color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50px ;
+        
+        //padding: 5px;
+
+        @include para-movil {
+            height: 180px;
+        }
+    }
+
+    &__silueta {
+        height: 100%;
+        max-width: 100%;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover .donantes_card__silueta {
+        transform: scale(1.05);
+    }
+
+    // Parte Inferior (Contenido y Botón)
+    &__bottom {
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        flex-grow: 1;
+
+        font-size: 18px;
+
+        h3 {
+           // font-size: 2.2rem;
+            //font-weight: 700;
+            //color: $color-texto-oscuro;
+            margin: 0;
+            font-family: 'Arlon', sans-serif;
+            font-size: 2.5rem;   // Los 40px del diseño
+            font-weight: 40;     // Usa arlon-bold.ttf
+            line-height: 1.2;
+            letter-spacing: -0.02em; // Sugerencia de tu reset para Arlon
+            color: #000;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: rgba(0, 0, 0, 0.7);
+            margin: 0;
+            min-height: 70px; // Alineación de párrafos
+        }
+    }
+
+    &__btn {
+        background-color: #ffffff;
+        color: $color-texto-oscuro;
+        border: none;
+        padding: 12px 30px;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        align-self: flex-start;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: background-color 0.2s ease, transform 0.2s ease;
+
+        &:hover {
+            background-color: #f7f7f7;
+            transform: scale(1.05);
+        }
+    }
+
+    /* --- VARIACIONES DE COLOR --- */
+    &--perro {
+        .donantes_card__silueta { color: $color-perro-fondo; }
+        .donantes_card__bottom { background-color: $color-perro-fondo; }
+    }
+
+    &--gato {
+        .donantes_card__silueta { color: $color-gato-fondo; }
+        .donantes_card__bottom { background-color: $color-gato-fondo; }
+    }
+}
+
+/* --- VENTANA MODAL (ANIMADA) --- */
+.donantes_modal_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); // Desenfoque de fondo moderno
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeInOverlay 0.25s ease-out forwards;
+}
+
+.donantes_modal_content {
+    background-color: #ffffff;
+    border-radius: 32px;
+    width: 90%;
+    max-width: 550px;
+    padding: 50px 40px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    transform: scale(0.8);
+    opacity: 0;
+    animation: scaleInModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; // Efecto bounce elástico
+
+    // Variaciones sutiles de borde superior según la mascota
+    &--perro { border-top: 8px solid $color-perro-fondo; }
+    &--gato { border-top: 8px solid $color-gato-fondo; }
+
+    .donantes_modal__close {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        background: none;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #999;
+        transition: color 0.2s ease;
+
+        &:hover { color: $color-texto-oscuro; }
+    }
+
+    .donantes_modal__body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        .donantes_modal__badge {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: $color-texto-oscuro;
+            margin-bottom: 30px;
+        }
+    }
+
+    /* Lista estilizada de requisitos */
+    .donantes_modal__list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        li {
+            font-size: 1.1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+
+            &::before {
+                content: "✓";
+                color: #2e7d32; // Checkmark verde para éxito
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+
+            strong {
+                font-weight: 600;
+                color: #000;
+            }
+        }
+    }
+}
+
+/* --- KEYFRAMES ANIMACIONES --- */
+@keyframes fadeInOverlay {
+    from { background-color: rgba(0, 0, 0, 0); }
+    to { background-color: rgba(0, 0, 0, 0.4); }
+}
+
+@keyframes scaleInModal {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- DONANTES SECCION 3: BENEFICIOS ----------------------------------------------------------------------------- */
+
+.donantes_layout-pagina__seccion_tres {
+    width: 100%;
+    padding: 100px 0;
+    height: auto;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+
+   
+
+    @include para-movil{
+        padding: 20px;
+    }
+    @include para-tablet-vertical{
+
+    }
+
+    @include para-escritorio{
+
+    }
+
+    .padre_contenedor_donantes_seccion_tres {
+
+        //max-width: 1200px;
+        width: 100%;
+        padding: 20px;
+        
+
+        display: flex;
+        align-items: center;
+        gap: 60px;
+
+        margin-top: 100px;
+        margin-bottom: 120px;
+
+        
+
+        @include para-movil {
+            margin-top: 20px;
+            margin-bottom: 120px; 
+            height: auto;
+            flex-direction: column; // Video arriba, texto abajo
+            gap: 40px;
+        }
+
+        @include para-tablet-vertical{
+            margin-top: 20px;
+            margin-bottom: 120px; 
+            margin-left: 64px;
+            margin-left: 60px;
+            height: auto;
+            flex-direction: column; // Video arriba, texto abajo
+            gap: 40px;
+
+            // border: 1px solid red;
+        }
+
+        @include para-tablet-horizontal{
+             margin-top: 20px;
+            margin-bottom: 120px; 
+            margin-left: 64px;
+            margin-left: 60px;
+            height: auto;
+            flex-direction: column; // Video arriba, texto abajo
+            gap: 40px;
+
+            //border: 1px solid red;
+        }
+
+        @include para-escritorio{
+           margin: 90px;
+        }
+    }
+}
+
+// Contenedor del Video (Izquierda)
+.donantes_seccion_tres__video-contenedor {
+    flex: 1;
+    width: 100%;
+    height: 600px;
+
+    border: 1px solid red;
+
+    .video_placeholder {
+       height: 600px;
+      
+
+       @include para-movil{
+        height: 300px;
+       }
+    }
+}
+
+// Contenedor del Texto (Derecha)
+.donantes_seccion_tres__texto-contenedor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    //border: 1px solid blue;
+    
+
+    //height: 300px;
+
+    .donantes_seccion_tres__titulo {
+        //font-size: 3rem;
+        //font-weight: 700;
+        //color: #000; 
+        margin: 0;
+        font-family: "Arlon", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 40;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: #000;
+        text-align: center;
+
+        @include para-movil {
+            font-size: 2.2rem;
+            text-align: center;
+        }
+    }
+
+    .donantes_seccion_tres__descripcion {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    // Lista de Beneficios
+    .donantes_seccion_tres__lista {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+
+            .paw_icon {
+                font-size: 1.2rem;
+                display: flex;
+                align-items: center;
+            }
+        }
+    }
+
+    // Botón Coral
+    .donantes_seccion_tres__btn {
+        background-color: #ff5a5a; // Color coral del botón
+        color: white;
+
+        border: none;
+
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        align-self: flex-start;
+
+        cursor: pointer;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+        margin-top: 10px;
+
+         font-family: "Arlon", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 10;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+
+        &:hover {
+            background-color: darken(#ff5a5a, 5%);
+            transform: scale(1.05);
+        }
+
+        @include para-movil {
+            align-self: center; // Centrado en móvil
+        }
+    }
+}
+

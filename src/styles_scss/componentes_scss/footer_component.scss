@@ -1,0 +1,256 @@
+@use '../base_scss/variables' as *;
+@use '../base_scss/responsive' as *;
+
+// ─────────────────────────────────────────────
+//  TOKENS LOCALES (AJUSTADOS A TEMA CLARO)
+// ─────────────────────────────────────────────
+$footer-bg-light:     #ffffff;        // Fondo blanco como la imagen
+$footer-border-top:   #c0392b;        // Rojo corporativo
+$footer-text-black:   #000000;        // Negro absoluto pedido
+$footer-font-contact: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+.footer {
+
+  background-color: $footer-bg-light;
+ 
+  box-sizing: border-box;
+  font-family: $footer-font-contact;
+  color: $footer-text-black;
+  display: flex;
+  align-items: center;
+  
+
+
+  //padding: 20px 40px;
+
+  //border: 1px solid red;
+
+  //margin: 0 64px;
+
+  @include para-movil {
+    
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+
+    //border: none !important;
+    //border: 1px solid red;
+  } 
+
+  // --- AJUSTE PARA TABLET VERTICAL ---
+  @include para-tablet-vertical {
+
+    flex-direction: column; // Asegura que sigan en línea
+    justify-content: space-between;
+    //padding: 15px 20px;
+    gap: 30px;
+
+    margin-left: 64px;
+    margin-right: 64px;
+    margin-top: 60px;
+
+   // border: 1px solid red;
+  }
+
+  @include para-tablet-horizontal{
+      margin-right: 64px;
+    margin-left: 64px;
+
+    margin-bottom: 50px;
+    margin-top: 60px;
+  }
+
+  @include para-escritorio{
+    //width: 100%;
+    
+    //border: 1px solid red;
+    margin-right: 64px;
+    margin-left: 64px;
+
+    margin-bottom: 50px;
+  }
+
+  &__seccion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0; // Evita que el contenido desborde el flex
+
+    @include para-tablet-vertical {
+      // Forzamos a que las 3 columnas pesen lo mismo para un centrado perfecto
+      flex: 1 !important; 
+    }
+  }
+
+  &__seccion--uno {
+    justify-content: flex-start;
+    img {
+      height: 50px; 
+      width: auto;
+
+      @include para-tablet-vertical {
+        height: 50px; // <--- LOGO MÁS PEQUEÑO EN TABLET
+      }
+
+      @include para-tablet-horizontal{
+        height: 50px;
+      }
+
+      @include para-movil{
+         height: 50px; 
+        width: auto;
+      }
+    }
+    @include para-movil { 
+      justify-content: center;
+
+    
+    }
+  }
+
+  &__seccion--dos {
+    flex: 2; // En escritorio el centro es más ancho
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    @include para-tablet-vertical {
+      flex: 2 !important; // Le damos prioridad al texto largo pero controlado
+    }
+    
+    @include para-movil { width: 100%; }
+  }
+
+  &__seccion--tres {
+    justify-content: flex-end;
+    
+    @include para-tablet-vertical {
+      justify-content: flex-end;
+      flex: 1 !important;
+    }
+    @include para-movil { justify-content: center; }
+  }
+
+  &__seccion--cinco {
+  
+
+    @include para-escritorio{
+
+      margin-left: 64px;
+      margin-right: 64px;
+      margin-bottom: 87px;
+
+    }
+
+    @include para-tablet-horizontal{
+
+      margin-left: 64px;
+      margin-right: 64px;
+      margin-bottom: 87px;
+      
+
+    }
+
+    @include para-tablet-vertical{
+      
+      margin-left: 64px;
+      margin-right: 64px;
+      margin-bottom: 87px;
+      margin-top: 30px;
+    }
+
+  
+  
+  }
+}
+
+.footer__contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .footer__telefono {
+    font-size: 0.9rem;
+    margin: 0;
+
+    @include para-tablet-vertical {
+      font-size: 0.65rem; // <--- TEXTO MÁS PEQUEÑO para que quepa en tablet
+      line-height: 1.2;
+    }
+  }
+
+  .footer__direccion {
+    font-size: 0.85rem;
+    margin: 0;
+    font-weight: 600;
+
+    @include para-tablet-vertical {
+      font-size: 0.65rem;
+    }
+  }
+}
+
+.footer__redes {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-shrink: 0; // <--- ESTO EVITA QUE LOS ICONOS DESAPAREZCAN
+}
+
+.footer__red-icono {
+  img {
+    width: 24px;
+    height: 24px;
+    
+    @include para-tablet-vertical {
+      width: 18px; // Iconos ligeramente más pequeños en tablet
+      height: 18px;
+    }
+  }
+}
+
+.footer__contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .footer__telefono {
+    font-size: 0.9rem;
+    margin: 0;
+    color: $footer-text-black; // Negro
+    
+    strong {
+      font-weight: 700;
+    }
+  }
+
+  .footer__direccion {
+    font-size: 0.85rem;
+    margin: 0;
+    font-weight: 600;
+    color: $footer-text-black; // Negro
+  }
+}
+
+.footer__redes {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.footer__red-icono {
+  text-decoration: none;
+  transition: transform 0.2s ease;
+
+  img {
+    width: 24px; // Tamaño similar al de la imagen
+    height: 24px;
+    display: block;
+    object-fit: contain;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}

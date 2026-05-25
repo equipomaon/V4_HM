@@ -1,0 +1,189 @@
+@use '../base_scss/variables' as *;
+@use '../base_scss/responsive' as *;
+
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background-color: #ff9d96 ;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar__container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 70px; // Un poco más alto para escritorio
+}
+
+.navbar__brand img {
+  height: 45px; // Tamaño del logo según la imagen
+  display: block;
+}
+
+// ==========================================
+// ESTILOS ESCRITORIO (Desktop)
+// ==========================================
+
+.navbar__desktop-content {
+  display: none; // Oculto por defecto (en móvil)
+  
+  
+  @media (min-width: 1024px) {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    justify-content: flex-end;
+    gap: 40px;
+  }
+}
+
+.navbar__desktop-links {
+  display: flex;
+  gap: 25px;
+
+  .nav-item {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px; //tamaño de letra navbar
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    &:hover { color: #000; }
+    
+    &.active { font-weight: 600; }
+
+    span { font-size: 0.8rem; } // El icono ⌵
+  }
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333; // O el color exacto de tu diseño
+  
+  /* --- CONFIGURACIÓN FIGMA --- */
+  font-family: 'Arlon', sans-serif; // Asegura que use la fuente que descargamos
+  font-size: 16px;                 // "16" en Figma
+  line-height: 24px;               // "24" en Figma (interlineado)
+  font-weight: 400;                // "Regular" en Figma
+  /* --------------------------- */
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.3s ease;
+
+  &:hover { 
+    color: #000; 
+  }
+  
+  &.active { 
+    // Si quieres que el link activo se vea igual pero más grueso
+    font-weight: 600; 
+  }
+
+  span { font-size: 0.8rem; } 
+}
+
+.navbar__desktop-actions {
+  display: flex;
+  gap: 12px;
+
+  button {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 0px; // Según tu imagen son cuadrados
+    transition: all 0.2s;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid #000;
+    color: #000;
+    &:hover { background: #f5f5f5; }
+  }
+
+  .btn-solid {
+    background: #000;
+    border: 1px solid #000;
+    color: #fff;
+    &:hover { background: #333; }
+  }
+}
+
+// ==========================================
+// ESTILOS MÓVIL (Lo que ya teníamos)
+// ==========================================
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @media (min-width: 1024px) {
+    display: none; // Se oculta en escritorio
+  }
+
+  .bar {
+    width: 24px;
+    height: 2px;
+    background-color: #000;
+  }
+}
+
+// --- Sidebar Móvil ---
+.navbar__backdrop {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 1050;
+  &--open { opacity: 1; pointer-events: auto; }
+}
+
+.navbar__overlay {
+  position: fixed;
+  top: 15px; right: -100%;
+  width: 85%; max-width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: -10px 10px 30px rgba(0,0,0,0.1);
+  z-index: 1100;
+  transition: right 0.4s ease;
+  display: flex; flex-direction: column;
+  &--open { right: 15px; }
+}
+
+.navbar__overlay-header {
+  padding: 15px 20px;
+  display: flex; justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  .logo-small { height: 30px; }
+  .navbar__close { background: none; border: none; font-size: 20px; }
+}
+
+.navbar__links-container {
+  padding: 20px; display: flex; flex-direction: column; gap: 20px;
+  .navbar__link { text-decoration: none; color: #000; }
+}
+
+.navbar__actions {
+  padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  border-top: 1px solid #eee;
+  button { width: 100%; padding: 12px; border-radius: 4px; }
+  .btn-menu-outline { background: #fff; border: 1px solid #000; }
+  .btn-menu-solid { background: #000; color: #fff; border: none; }
+}

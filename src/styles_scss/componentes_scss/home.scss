@@ -1,0 +1,2799 @@
+@use '../base_scss/variables' as *;
+@use '../base_scss/responsive' as *;
+
+// ==========================================================================
+// 1.HOME - SECCIÓN 1 - ESTILOS BASE (MOBILE FIRST)
+// ==========================================================================
+
+.layout-pagina__seccion{
+  
+  padding: 0 !important;
+  margin: 0 !important;
+
+}
+
+.layout-pagina__seccion--superior {
+ background-image: url('../../assets/home_fondo_seccion_1_imagen-de-fondo-principal-web-.png');  
+   
+  // 1. Evita que la imagen se duplique
+  background-repeat: no-repeat;
+  
+  // 2. Hace que la imagen cubra todo el ancho y alto sin deformarse
+  background-size: cover;
+  
+  // 3. Centra la imagen para que el foco esté siempre en el medio
+  background-position: center;
+
+  // 4. (Opcional) Altura mínima para que luzca como un Hero real
+  min-height: 80vh; 
+  display: flex;
+  align-items: center;
+
+  padding: 100px 20px; 
+  width: 100%;
+  box-sizing: border-box;
+
+  position: relative; 
+  z-index: 1; // Un nivel abajo
+
+  @include para-escritorio {
+    padding: 0;
+    min-height: 105vh; // Un poco más alto en PC
+  }
+
+  @include para-tablet-vertical {
+    min-height: 70vh; // No tan alto como en PC para que no tape todo
+    padding: 80px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; // Alineado a la izquierda como el diseño
+    margin: 0 auto;
+    
+    // Si quieres que el fondo rojo se vea para probar:
+    // background-image: none; 
+    // background-color: red; 
+    // border: 1px solid rgb(4, 42, 232);
+  }
+
+  @include para-tablet-horizontal{
+
+   // 1. Bajamos un poco la altura (de 100vh a 85vh). 
+    // Al ser menos alta, la imagen no necesita "hacer tanto zoom" para cubrir el fondo.
+     
+    //height: auto;
+    height: 98vh;
+
+    // 2. CAMBIAMOS 'cover' por un porcentaje manual.
+    // 'cover' es como un zoom automático. 100% es el tamaño original al ancho.
+    // Prueba con 110% o 100% para "alejar" la cámara.
+    background-size: 100% !important; 
+
+    // 3. Ajustamos la posición. 
+    // Al alejar la imagen, quizás necesites subirla un poco para que las caras se vean bien.
+    // 'center 20%' significa: centrado horizontal, y muestra más la parte de arriba.
+    background-position: center 20% !important; 
+
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 0 auto;
+
+    //border: 1px solid rgb(4, 42, 232);
+  }
+
+  @include para-movil {
+    min-height: 60vh; // Menos alto en móvil para que no tape todo
+    
+    margin:  0 auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; // Centrado para móvil
+    text-align: center; // Texto centrado para móvil
+
+    // border: 1px solid rgb(190, 248, 17); // 🔥 para visualizar el contenedor principal en móvil
+  }
+
+}
+
+.padre_contendor_home_seccion_header {
+
+  display: flex;
+  flex-direction: column; // Apilado vertical para móvil
+  gap: 24px;
+  width: 100%;
+  margin: 0 auto;
+  color: #FFFFFF;
+
+  //border: 1px solid rgb(190, 248, 17); // 🔥 para visualizar el contenedor principa  l
+
+
+  //background-image: url('../../assets/home_fondo_seccion_1.png');
+  
+  // 1. Evita que la imagen se duplique
+  background-repeat: no-repeat;
+  
+  // 2. Hace que la imagen cubra todo el ancho y alto sin deformarse
+  background-size: cover;
+  
+  // 3. Centra la imagen para que el foco esté siempre en el medio
+  background-position: center;
+
+  // 4. (Opcional) Altura mínima para que luzca como un Hero real
+  min-height: 80vh; 
+  display: flex;
+  align-items: center;
+
+  //padding: 100px 20px; 
+  width: 100%;
+  box-sizing: border-box;
+
+  @include para-escritorio {
+
+    padding: 0;
+    min-height: 90vh; // Un poco más alto en PC
+
+     flex-direction: row; 
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+
+    height: 90vh;
+    width: 100%;
+
+    margin-top: 30px;
+
+   
+
+    
+  }
+
+  @include para-tablet-vertical {
+
+    // min-height: 70vh; // No tan alto como en PC para que no tape todo
+    padding: 250px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; // Alineado a la izquierda como el diseño
+    margin: 0 auto;
+
+    //border: 1px solid rgb(13, 16, 196);
+
+    height: 95vh;
+
+  
+
+    
+    // Si quieres que el fondo rojo se vea para probar:
+    // background-image: none; 
+    // background-color: red; 
+  }
+
+  @include para-tablet-horizontal{
+     //border: 1px solid red;
+      //height: 100vh;
+      //border: 1px solid rgb(227, 205, 6);
+
+       height: 100vh;
+  }
+  @include para-movil {
+    height: 800px; // Menos alto en móvil para que no tape todo
+    
+    margin:  0 auto;
+    //padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; // Centrado para móvil
+    text-align: center; // Texto centrado para móvil
+
+    //border: 1px solid rgb(190, 248, 17); // 🔥 para visualizar el contenedor principal en móvil
+  }
+  
+
+  
+
+  
+}
+
+
+// SECCIÓN HEADER — TÍTULO (H1)
+  
+
+.seccion-principal__titulo {
+  /* Aplicamos Arlon */
+  font-family: 'Arlon', sans-serif;
+  font-weight: bold;
+  
+  /* Valores exactos de tu Figma */
+  font-size: 65px;
+  line-height: 67.2px; /* Altura de línea del 103% aprox */
+  
+  /* Color blanco como se ve en la imagen */
+  color: #ffffff;
+  
+  /* Ajustes de estilo */
+  margin-bottom: 20px;
+  max-width: 800px; /* Para que el texto rompa igual que en el diseño */
+  
+  /* El toque de Arlon: letras ligeramente juntas para estilo moderno */
+  letter-spacing: -0.01em;
+  
+  /* Suavizado para fondos oscuros */
+  -webkit-font-smoothing: antialiased;
+
+  @include para-tablet-vertical{
+   
+    margin: 0 auto !important;
+  }
+
+  @include para-movil{
+    font-size: 36px; // Título más pequeño en móvil para que no se vea gigante
+    line-height: 1.2; // Altura de línea más ajustada para móvil
+    text-align: center; // Centrado en móvil
+    max-width: 100%; // Ocupa todo el ancho en móvil
+  }
+}
+
+// --- 1.1 Bloque de Texto ---
+.home_seccion_header__texto-infromativo {
+
+  display: flex;
+  flex-direction: column;
+  text-align: left; 
+  gap: 16px; 
+  color: #FFFFFF;
+  
+    
+    @include para-escritorio {
+
+      flex: 1;
+      max-width: 700px; // Ancho del contenedor oscuro
+      padding-left: 64px;
+      //background-color: rgba(0, 0, 0, 0.4); // Fondo semi-transparente
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      
+      // border: 1px solid blue;
+
+      h1 {
+      font-family: 'Comfortaa', sans-serif; // Asegúrate de tenerla importada de Google Fonts
+      font-weight: 700;       // Corresponde a "Bold"
+      font-size: 65px;        // Tamaño exacto de tu captura
+      line-height: 67.2px;    // Altura de línea exacta
+      letter-spacing: 0px;    // Espacio entre letras
+      color: #FFFFFF;         // Relleno blanco
+      text-align: left;       // Alineación izquierda
+      
+      // PARA LOGRAR EL SALTO DE LÍNEA:
+      // "Primer banco de" tiene aprox 16 caracteres. 
+      // Con 65px de tamaño, un ancho de ~500px forzará el salto justo después de "de".
+      max-width: 500px; 
+    }
+
+      p {
+            font-family: 'Arlon', sans-serif;
+            font-size: 7.5rem;   // Los 40px del diseño
+            font-weight: 10;     // Usa arlon-bold.ttf
+            line-height: 3.2;
+            letter-spacing: -0.02em; // Sugerencia de tu reset para Arlon
+            color: #FFFFFF;
+            margin: 0;
+      }
+
+      // Estilo del botón para que coincida con la imagen
+      .btn-donante {
+        display: inline-block;
+        background-color: #ff5a50; 
+        color: white;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        width: fit-content;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+    }
+
+    @include para-tablet-vertical {
+      flex: 1; // Ocupa el 100% del ancho en móvil
+
+      
+  
+
+      //margin-top:0px;
+
+      
+      // Reducimos un poco el ancho total para que no ocupe toda la pantalla
+      //max-width: 500px; 
+      //padding: 40px; // Menos padding que en escritorio para ganar espacio
+      //background-color: rgba(0, 0, 0, 0.4);
+      
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      
+
+      
+
+      h1 {
+        font-family: 'Comfortaa', sans-serif;
+        font-weight: 700;
+        // Bajamos el tamaño de 65px a 48px para que quepa bien en tablets
+        font-size: 48px; 
+        line-height: 52px; 
+        color: #FFFFFF;
+        margin: 0;
+
+        // --- CLAVE PARA TABLET ---
+        // Como la fuente es más pequeña, necesitamos reducir el ancho máximo
+        // para forzar que "sangre" siga bajando al segundo renglón.
+        //max-width: 360px; 
+      }
+
+      p {
+        
+        font-family: 'Arlon', sans-serif;
+        font-size: 16px; // Un poco más pequeño que en PC
+        line-height: 1.4;
+        color: #FFFFFF;
+        max-width: 400px;
+        margin: 0;
+        text-align: left;
+      }
+
+      .btn-donante {
+
+        display: inline-block;
+        background-color: #ff5a50;
+        color: white;
+        padding: 12px 30px; // Botón un poco más compacto
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        width: fit-content;
+
+      }
+
+      //border: 1px solid red;
+      
+    
+    }
+
+    @include para-tablet-horizontal{
+      //border: 1px solid red;
+      margin-right: 64px;
+      margin-top: 150px;
+
+      //border: 1px solid red;
+    }
+
+    @include para-movil {
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Centra los elementos horizontalmente
+    justify-content: flex-start; // Alinea al principio para que el padding top mande
+    text-align: center;
+    flex: 1;
+    width: 100%;
+
+    // PADDINGS EXACTOS DE FIGMA (Margen interior)
+    // Top: 120px, Right: 64px, Bottom: 0, Left: 39px
+    padding: 120px 64px 0px 39px; 
+    margin: 0; // Eliminamos el margin para usar el padding del contenedor
+
+    // ESPACIO ENTRE ELEMENTOS (El valor "80" que se ve en Figma)
+    gap: 80px;
+
+    h1 {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 2.5rem; // Aproximadamente 40px
+      line-height: 1.1;
+      font-weight: 700; // Bold, como indica tu Figma
+      color: #FFFFFF;
+      margin: 0;
+      
+      // SOMBRA PROYECTADA (Efecto que se ve en tu Figma para legibilidad)
+      text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+
+      /* 
+        Al tener un padding lateral total de 103px (39+64), 
+        en una pantalla de 320px el ancho útil es muy poco. 
+        Esto forzará automáticamente los saltos de línea:
+        "Primer" / "banco de" / "sangre" / "animal en" / "Colombia"
+      */
+    }
+
+    p {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      color: #FFFFFF;
+      margin: 0;
+      font-weight: 400;
+      text-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-donante {
+      display: inline-block;
+      background-color: #ff5a50; 
+      color: white;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      width: fit-content;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    }
+
+
+
+.seccion-principal__titulo {
+  font-size: 2.5rem; 
+  line-height: 1.1;
+  font-weight: 500;
+  
+  margin: 0;
+  
+
+    @include para-escritorio {
+      
+        .home_seccion_header__texto-infromativo h1.seccion-principal__titulo {
+            font-family: "Comfortaa", sans-serif;
+            font-weight: 700;
+            font-size: 65px;
+            line-height: 67.2px;
+            letter-spacing: 0px;
+            color: #FFFFFF;
+            text-align: left;
+            
+            /* --- CAMBIO CLAVE --- */
+            /* Aumentamos de 500px a 750px para que el título sea más largo 
+              y permita que "sangre animal en" se mantenga en una sola línea */
+            max-width: 750px; 
+            
+            display: block;
+            margin-bottom: 30px; /* Espacio con el párrafo */
+        }
+
+        /* Estilo para el párrafo (el recuadro rojo de tu imagen) */
+        .home_seccion_header__texto-infromativo p {
+            font-family: "Comfortaa", sans-serif;
+            font-size: 20px;
+            line-height: 1.5;
+            color: #FFFFFF;
+            max-width: 550px; /* El párrafo es más estrecho que el título en la imagen */
+            margin-bottom: 40px; /* Espacio con el botón */
+        }
+    }
+
+
+}
+
+  .seccion-principal__descripcion {
+    font-size: 1rem;
+    line-height: 1.5;
+     color: #FFFFFF;
+    margin: 0;
+    max-width: 550px;
+
+
+    @include para-escritorio {
+      
+        .home_seccion_header__texto-infromativo h1.seccion-principal__titulo {
+            font-family: "Comfortaa", sans-serif;
+            font-weight: 700;
+            font-size: 65px;
+            line-height: 67.2px;
+            letter-spacing: 0px;
+            color: #FFFFFF;
+            text-align: left;
+            
+            /* --- CAMBIO CLAVE --- */
+            /* Aumentamos de 500px a 750px para que el título sea más largo 
+              y permita que "sangre animal en" se mantenga en una sola línea */
+            max-width: 750px; 
+            
+            display: block;
+            margin-bottom: 30px; /* Espacio con el párrafo */
+        }
+
+        /* Estilo para el párrafo (el recuadro rojo de tu imagen) */
+        .home_seccion_header__texto-infromativo p {
+            font-family: "Comfortaa", sans-serif;
+            font-size: 20px;
+            line-height: 1.5;
+            color: #FFFFFF;
+            max-width: 550px; /* El párrafo es más estrecho que el título en la imagen */
+            margin-bottom: 40px; /* Espacio con el botón */
+        }
+    }
+
+   
+  }
+}
+
+
+
+// --- 1.2 Bloque de Botones ---
+.home_seccion_header__botones {
+  display: flex;
+  gap: 12px; 
+  margin-top: 15px;
+
+  //border: 1px solid rgb(190, 248, 17); // 🔥 para visualizar el contenedor de botones en móvil
+
+  @include para-escritorio {
+    margin-top: 0;
+  }
+  @include para-tablet-vertical {
+    
+  }
+  @include para-movil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    
+   // border: 1px solid rgb(190, 248, 17); // 🔥 para visualizar el contenedor de botones en móvil
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none; // Eliminamos bordes innecesarios
+    transition: all 0.3s ease;
+    
+    // Tipografía Arlon Bold
+     font-family: 'Arlon', sans-serif;
+    font-weight: 500;            // <--- Bajamos de Bold a Medium
+    font-size: 17px;             // <--- Un punto menos para que no se vea gigante
+    line-height: 1;              // <--- Centrado más limpio
+    letter-spacing: 0.3px;       // <--- Un poquito de espacio entre letras
+    
+    // Padding más balanceado (arriba/abajo - derecha/izquierda)
+    padding: 14px 35px; 
+    border-radius: 50px; // Forma redondeada "píldora"
+      
+    @include para-escritorio {
+      padding: 14px 45px; // Un poco más largo en PC para que destaque
+    }
+  }
+
+  .btn-outline {
+    background-color: #FD504D; // Color coral del diseño
+    color: #ffffff;
+    
+    // Sombra sutil para darle profundidad
+    box-shadow: 0 4px 10px rgba(253, 80, 77, 0.2);
+
+    &:hover { 
+      background-color: #E64542; // Oscurece un poco al pasar el mouse
+      transform: translateY(-2px); // Efecto de elevación
+      box-shadow: 0 6px 15px rgba(253, 80, 77, 0.4);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+// --- 1.3 Bloque Visual (Imagen Gris) ---
+.home_seccion_header__visual {
+  width: 100%;
+  margin-top: 16px;
+
+  @include para-escritorio {
+    flex: 1; // Ocupa el otro 50% del ancho
+    margin-top: 0;
+  }
+
+  .placeholder-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1.1; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include para-escritorio {
+      aspect-ratio: 16 / 12; // Proporción más horizontal para monitores
+    }
+  }
+}
+
+// ==========================================================================
+// HOME — SECCIÓN 2
+// ==========================================================================
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f4f4;
+  font-family: Arial, sans-serif;
+}
+
+
+// ==========================================================================
+// LAYOUT BASE
+// ==========================================================================
+
+.layout-pagina__seccion--dos {
+
+  background-color: white;
+  height: auto;
+  padding: 0;
+}
+
+
+// ==========================================================================
+// CONTENEDOR PRINCIPAL
+// ==========================================================================
+
+.padre_contendor_home_seccion_dos {
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+
+  max-width: none !important;
+
+  padding: 0 !important;
+
+  // transform: translateY(10px); 
+
+  z-index: 20;
+
+  // border: 1px solid rgb(234, 70, 5);
+
+  @include para-movil{
+     position: relative;
+
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+
+  max-width: none !important;
+
+  padding: 0 !important;
+
+  transform: translateY(60px);  
+
+  z-index: 20;
+
+  // border: 1px solid rgb(234, 70, 5);
+  }
+
+  @include para-tablet-horizontal {
+
+    .padre_contendor_home_seccion_dos {
+      // Reducimos un poco el solapamiento para que no tape demasiado el texto del Hero
+      // Si en Desktop es -108px, en tablet horizontal -80px suele funcionar bien.
+      transform: translateY(-85px); 
+      margin-bottom: -85px; // Compensamos para que la siguiente sección no se suba
+    }
+
+    .home_s2_ellipse {
+      // Mantenemos una altura fija o un min-height para que la elipse no se aplaste.
+      // Si en desktop es 650px, aquí bajamos a 580px - 600px para mantener la proporción.
+      height: 600px; 
+      border-radius: 40px;
+      overflow: hidden; // Crucial para que el clip-path funcione
+    }
+
+    .home_s2_ellipse--clipped {
+      // Aseguramos que use el clip-path de desktop porque es el que tiene la curva suave
+      clip-path: url(#relativeClip_home_s2) !important;
+      -webkit-clip-path: url(#relativeClip_home_s2) !important;
+    }
+
+    .home_s2_cards_container {
+      // En tablet horizontal todavía podemos mantener las 3 tarjetas en fila (row)
+      //flex-direction: row; 
+      //justify-content: center;
+      //align-items: stretch; // Para que todas las tarjetas tengan el mismo alto
+      //gap: 20px;            // Reducimos el espacio entre ellas (en desktop era 30px)
+      //padding: 40px 20px;   // Reducimos el padding lateral para ganar espacio
+      //width: 100%;
+    }
+
+    .home_s2_card {
+      // Ajustamos el ancho de las tarjetas para que quepan las 3
+      width: 30%; 
+      max-width: 320px;
+      height: 300px;       // Dejamos que el contenido mande o fijamos un alto menor
+      padding: 30px 20px; // Padding interno más compacto
+      
+      .home_s2_card__title {
+        font-size: 1.4rem; // Bajamos un poco el tamaño de fuente
+      }
+    }
+
+    .home_s2_card--featured {
+      // La destacada sigue siendo un poco más grande, pero proporcional
+      width: 33%;
+      
+
+      //border: 1px solid green;
+      transform: scale(1.05) translateY(0); // Un pequeño realce
+      
+      &:hover {
+        transform: scale(1.08) translateY(-10px);
+      }
+    }
+
+    .home_s2_ellipse__placeholder {
+      // El patrón de perritos debe ser un poco más pequeño para que no se vea gigante
+      //background-size: 400px; 
+    }
+  }
+
+  @include para-tablet-vertical{
+
+     .padre_contendor_home_seccion_dos {
+      // Reducimos un poco el solapamiento para que no tape demasiado el texto del Hero
+      // Si en Desktop es -108px, en tablet horizontal -80px suele funcionar bien.
+      transform: translateY(-85px); 
+      margin-bottom: -85px; // Compensamos para que la siguiente sección no se suba
+
+      //border: 1px solid blue;
+      
+    }
+
+    .home_s2_ellipse {
+      // Mantenemos una altura fija o un min-height para que la elipse no se aplaste.
+      // Si en desktop es 650px, aquí bajamos a 580px - 600px para mantener la proporción.
+      height: 600px; 
+      border-radius: 40px;
+      overflow: hidden; // Crucial para que el clip-path funcione
+    }
+
+    .home_s2_ellipse--clipped {
+      // Aseguramos que use el clip-path de desktop porque es el que tiene la curva suave
+      clip-path: url(#relativeClip_home_s2) !important;
+      -webkit-clip-path: url(#relativeClip_home_s2) !important;
+    }
+
+    .home_s2_cards_container {
+      // En tablet horizontal todavía podemos mantener las 3 tarjetas en fila (row)
+      //flex-direction: row; 
+      //padding: 40px 20px;   // Reducimos el padding lateral para ganar espacio
+
+      justify-content: center;
+      align-items: stretch; // Para que todas las tarjetas tengan el mismo alto
+      gap: 60px;            // Reducimos el espacio entre ellas (en desktop era 30px)
+      width: 400px;
+
+      margin: 0 auto;
+    }
+
+    .home_s2_card {
+      // Ajustamos el ancho de las tarjetas para que quepan las 3
+      //width: 30%; 
+      //max-width: 320px;
+      height: 280px;       // Dejamos que el contenido mande o fijamos un alto menor
+      padding: 30px 20px; // Padding interno más compacto
+      
+      .home_s2_card__title {
+        font-size: 1.4rem; // Bajamos un poco el tamaño de fuente
+      }
+    }
+
+    .home_s2_card--featured {
+      // La destacada sigue siendo un poco más grande, pero proporcional
+      width: 450px; 
+      transform: scale(1.05) translateY(0); // Un pequeño realce
+       transform: translateX(-5%) scale(1.05) !important;
+      
+      &:hover {
+        transform: scale(1.08) translateY(-10px);
+      }
+    }
+
+    .home_s2_ellipse__placeholder {
+      // El patrón de perritos debe ser un poco más pequeño para que no se vea gigante
+     // background-size: 400px; 
+    }
+
+  }
+
+  @include para-escritorio{
+      transform: translateY(-50px); 
+  }
+
+  
+}
+
+
+// ==========================================================================
+// ELLIPSE PRINCIPAL
+// ==========================================================================
+
+.home_s2_ellipse {
+
+  position: relative;
+
+  width: 100%;
+  max-width: none;
+
+  height: 650px;
+
+  overflow: hidden;
+
+  border-radius: 40px;
+}
+
+
+// ==========================================================================
+// CLIP PATH
+// ==========================================================================
+
+.home_s2_ellipse--clipped {
+
+  clip-path: url(#relativeClip_home_s2);
+
+  -webkit-clip-path: url(#relativeClip_home_s2);
+
+  top: -60px;
+  
+  @include para-tablet-horizontal{
+    
+   // border: 10px solid rgb(0, 128, 255); 
+
+    height: 40px;
+  }
+  
+}
+
+
+// ==========================================================================
+// SVG INVISIBLE
+// ==========================================================================
+
+.home_s2_ellipse__vector {
+
+  position: absolute;
+
+  width: 0;
+  height: 0;
+
+  pointer-events: none;
+
+
+}
+
+
+// ==========================================================================
+// PLACEHOLDER / FONDO
+// ==========================================================================
+
+.home_s2_ellipse__placeholder {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  background-repeat: repeat;
+
+  background-position: center;
+
+  background-size: 60%;
+
+  @include para-tablet-horizontal{
+    background-size: 60%;
+  }
+
+  @include para-tablet-vertical{
+    background-size: 60%;
+  }
+}
+
+
+// ==========================================================================
+// IMAGEN
+// ==========================================================================
+
+.home_s2_ellipse__placeholder img {
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  display: block;
+}
+
+
+// ==========================================================================
+// OVERLAY
+// ==========================================================================
+
+.home_s2_ellipse__overlay {
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 2;
+
+  background: transparent !important;
+
+  background-color: red;
+}
+
+
+// ==========================================================================
+// BORDE SVG
+// ==========================================================================
+
+.home_s2_ellipse__border {
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  path {
+    stroke: rgba(0, 0, 0, 0.02);
+    stroke-width: 15px;
+    stroke-linecap: round;
+  }
+}
+
+
+// ==========================================================================
+// CONTENIDO PRINCIPAL
+// ==========================================================================
+
+.home_s2_ellipse__content {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding-top: 50px;
+
+  @include para-tablet-vertical{
+
+    //  border: 1px solid red;
+ 
+    //background-color: red;
+
+    height: 1200px;
+  }
+
+  
+}
+
+
+// ==========================================================================
+// TITULOS Y TEXTO
+// ==========================================================================
+
+.home_s2_ellipse__titulo {
+
+  font-size: 4rem;
+
+  line-height: 1.1;
+
+  margin-bottom: 24px;
+}
+
+.home_s2_ellipse__descripcion {
+
+  font-size: 1.1rem;
+
+  line-height: 1.7;
+}
+
+
+// ==========================================================================
+// CONTENEDOR DE TARJETAS
+// ==========================================================================
+
+.home_s2_cards_container {
+
+  //display: flex;
+  //flex-direction: column;
+
+
+
+  @include para-movil{
+    display: flex;
+    flex-direction: column;
+
+    //border: 1px solid blue;
+    gap: 50px
+
+   
+  }
+  @include para-tablet-vertical {
+    display: flex;
+    flex-direction: column;
+
+    height: auto;
+    width: 500px;
+
+    //border: 1px solid blue;
+  }
+
+  @include para-tablet-horizontal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    width: 100%;
+    height: 300px;
+    //padding: 90px;
+
+    //border: 1px solid blue;
+  }
+
+  @include para-escritorio{
+    
+  }
+  
+
+  //border: 1px solid blue; // 🔥 para visualizar el contenedor de tarjetas
+}
+
+
+// ==========================================================================
+// TARJETAS
+// ==========================================================================
+
+.home_s2_card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  text-align: center;
+
+  width: 300px;
+  height: 350px;
+
+  padding: 40px 30px;
+
+  border-radius: 40px;
+
+  background-color: #ff5a50;
+
+  color: white;
+
+  transition: all 0.4s ease;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+
+    transform: translateY(-10px);
+
+    background-color: #ff453a;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  @include para-movil {
+   
+    width: 288px;
+  }
+
+  @include para-tablet-horizontal{
+    
+  }
+  
+}
+
+
+// ==========================================================================
+// TARJETA DESTACADA
+// ==========================================================================
+
+.home_s2_card--featured {
+
+  width: 300px;
+
+  height: 400px;
+
+  padding: 60px 40px;
+
+  z-index: 2;
+
+  background-color: #ff5a50;
+
+  &:hover {
+
+    transform: scale(1.02) translateY(-10px);
+
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .home_s2_card__icon {
+
+    width: 110px;
+
+    height: 110px;
+
+    margin-bottom: 30px;
+  }
+
+  .home_s2_card__title {
+
+    font-size: 2.2rem;
+
+    margin-bottom: 25px;
+  }
+
+  @include para-tablet-horizontal{
+    //border: 1px solid green;
+
+    
+  }
+}
+
+
+// ==========================================================================
+// ELEMENTOS INTERNOS TARJETAS
+// ==========================================================================
+
+.home_s2_card__icon {
+
+  width: 80px;
+
+  height: 80px;
+
+  margin-bottom: 20px;
+
+  img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+  }
+}
+
+.home_s2_card__title {
+
+  font-size: 1.7rem;
+
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  margin-bottom: 15px;
+
+  color: #fbe2c6;
+}
+
+.home_s2_card__text {
+
+  font-size: 1rem;
+
+  line-height: 1.4;
+
+  margin-bottom: 20px;
+
+  text-align: left;
+
+  color: black;
+}
+
+.home_s2_card__link {
+
+  color: rgb(7, 7, 7);
+
+  text-decoration: none;
+
+  font-size: 1.1rem;
+
+  //font-weight: bold;
+
+  &:hover {
+
+    text-decoration: underline;
+  }
+}
+
+.home_s2_card__btn {
+
+  padding: 14px 28px;
+
+  border: none;
+
+  border-radius: 50px;
+
+  background-color: #ff9d96;
+
+  color: #890402;
+
+  //font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  &:hover {
+
+    background-color: white;
+
+    color: #ff5a50;
+  }
+}
+
+// ==========================================================================
+// RESPONSIVO — HOME SECCIÓN 2
+// ==========================================================================
+
+@include para-movil {
+  
+  // 1. ACTIVAMOS EL CLIP PATH (Usando el ID de tu SVG)
+  .home_s2_ellipse--clipped {
+  // display: none;
+    clip-path: url(#relativeClip_home_s2_mobile) !important;
+    -webkit-clip-path: url(#relativeClip_home_s2_mobile) !important;
+
+   // border: 1px solid red;
+
+     //clip-path: url(#clip_mobile_fijo) !important;
+    //-webkit-clip-path: url(#clip_mobile_fijo) !important;
+
+
+
+  }
+
+  // 2. Ocultamos el borde SVG que dibujaba la curva
+  .home_s2_ellipse__border {
+    // display: none !important; 
+     //display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  // 3. Ajustamos el contenedor principal
+  .home_s2_ellipse {
+    height: auto; 
+    border-radius: 0; // Opcional: pon 20px si quieres esquinas apenas redondeadas
+    overflow: visible; // Permite que el contenido fluya bien
+    margin-top: -130px;
+    
+  }
+
+  // 4. Ajustamos el fondo de los perritos
+  .home_s2_ellipse__placeholder {
+    position: absolute;
+    inset: 0;
+    background-size: 100px; // Ajusta el tamaño del patrón de perritos para móvil
+    background-repeat: repeat;
+    
+    //opacity: 0.8; 
+  }
+
+  // 5. Ajustamos el desplazamiento para que no se vea cortado arriba
+  .padre_contendor_home_seccion_dos {
+
+    
+    
+    margin-bottom: -20px; 
+    //background-color: red;
+
+    
+
+   
+  }
+   // 6. 
+  .home_s2_ellipse__overlay {
+    // display: block !important;
+    //background: transparent !important; // Mantenemos el fondo transparente
+    
+    // Creamos el efecto de sombreado en la base
+    // El 'inset' con valores negativos de Y hace que la sombra suba desde abajo
+    //box-shadow: inset 0 -30px 30px -20px rgba(0, 0, 0, 0.1); 
+
+    box-shadow: none !important;
+    border: none !important;
+  background: transparent !important;
+    
+    // Opcional: una línea muy fina para definir el final de la sección
+    //border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .home_s2_ellipse__content {
+    position: relative; // Para que el contenido empuje la altura de la sección
+    padding: 60px 20px;
+  }
+
+  .home_s2_ellipse__placeholder {
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 1;
+
+      width: 100%;
+      height: 100%;
+
+      background-repeat: repeat;
+
+      background-position: center;
+
+      background-size: 100%;
+  
+    }
+}
+
+@include para-tablet-vertical {
+
+  // 1. El contenedor principal
+  .home_s2_ellipse {
+    height: auto !important; // Permitimos que crezca según el contenido
+    min-height: 700px;       // Ajusta este valor según qué tan alto quieras el fondo
+    margin-top: -80px;      // Controla cuánto solapa a la sección de arriba
+    overflow: visible; 
+    position: relative;
+    display: block;
+    display: flex;
+     justify-content: center;
+  }
+
+  // 2. EL ELEMENTO CLAVE: El contenido que "estira" el fondo
+  .home_s2_ellipse__content {
+    position: relative; 
+    z-index: 10;
+    display: block;
+    // Aumenta estos valores para que el fondo blanco (perritos) se vea más alto
+    padding-top: 150px !important;    // Espacio extra arriba
+    padding-bottom: 150px !important; // Espacio extra abajo
+  }
+
+  // 3. El fondo de los perritos
+  .home_s2_ellipse__placeholder {
+    display: block !important;
+    position: absolute;
+    inset: 0;               // Se pega a los bordes del padre (.home_s2_ellipse)
+    z-index: 1;
+    width: 100%;
+    height: 100%;           // Esto asegura que siga el alto del padre
+    background-repeat: repeat !important;
+    background-size: 60% !important; // Ajusta el tamaño de los perritos
+    background-position: center;
+  }
+
+  // 4. Aseguramos que las tarjetas no se corten
+  .home_s2_cards_container {
+    display: flex;
+    flex-direction: column; // En tablet vertical, columna suele ser más seguro
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .home_s2_card {
+    width: 100%;  
+    //max-width: 450px;
+    height: 300px; // Que la tarjeta crezca según su texto
+    background-color: #ff5a50;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  }
+
+  // 5. El clip path (opcional)
+  .home_s2_ellipse--clipped {
+    // Si quieres que tenga la misma curva que en móvil:
+    clip-path: url(#relativeClip_home_s2_mobile) !important;
+    -webkit-clip-path: url(#relativeClip_home_s2_mobile) !important;
+  }
+}
+
+@include para-tablet-horizontal{
+
+  // 1. Limpiamos la sección exterior
+  .layout-pagina__seccion--dos {
+    background-color: white; 
+    padding: 0 !important;
+  }
+
+  // 2. Ajustamos el padre (el que envuelve todo)
+  .padre_contendor_home_seccion_dos {
+    transform: translateY(-50px); // Menos solapamiento para tablet
+    width: 100%;
+    display: block;
+    border: none; // Quitamos bordes de prueba
+    background-color: white; 
+    position: relative;
+
+    
+      z-index: 20;
+      transform: translateY(-50px);
+      margin-bottom: -30px;
+  }
+  
+  // 3. TRANSFORMACIÓN DE LA ELIPSE A RECTÁNGULO
+  .home_s2_ellipse {
+
+    height: auto; 
+    min-height: auto;
+    // clip-path: none !important;        
+    // -webkit-clip-path: none !important;
+    // border-radius: 0;                
+    //background: transparent !important;
+    overflow: visible;
+    padding: 100px 0;                  // Espacio para las tarjetas
+  }
+
+  // 4. EL FONDO DE PERRITOS (Placeholder)
+  // No lo ocultamos, lo rediseñamos para que sea el fondo total
+  .home_s2_ellipse__placeholder {
+
+    display: block !important; 
+    position: absolute;
+    inset: 0;               // Ocupa todo el tamaño del padre
+    z-index: 1;             // Al fondo
+    
+    // Forzamos el comportamiento de patrón
+    background-repeat: repeat !important;
+    background-position: center !important;
+    background-size: 500px !important; // Tamaño de los perritos para que se vean nítidos
+    
+    // IMPORTANTE: Quitar el clip-path también aquí por si acaso
+    // clip-path: none !important;
+    // -webkit-clip-path: none !important;
+  }
+
+  // 5. OCULTAR ELEMENTOS INNECESARIOS
+  .home_s2_ellipse__border, 
+  .home_s2_ellipse__vector,
+  .home_s2_ellipse__overlay {
+   // display: none !important; 
+
+   
+  }
+
+  // 6. CONTENIDO Y TARJETAS EN COLUMNA
+  .home_s2_ellipse__content {
+    position: relative;
+    inset: auto;
+    z-index: 5; // Por encima de los perritos
+    display: block; // Flujo normal para que el padding funcione
+  }
+
+  .home_s2_cards_container {
+     // En tablet horizontal todavía podemos mantener las 3 tarjetas en fila (row)
+      flex-direction: row; 
+      justify-content: center;
+      align-items: stretch; // Para que todas las tarjetas tengan el mismo alto
+      gap: 20px;            // Reducimos el espacio entre ellas (en desktop era 30px)
+      padding: 40px 20px;   // Reducimos el padding lateral para ganar espacio
+      width: 100%;
+  }
+
+  // 7. DISEÑO DE TARJETAS PARA TABLET
+  .home_s2_card {
+    width: 85%;
+    max-width: 350px;
+    height: 500px;
+    min-height: 50px;
+    margin: 0 auto;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+
+    //border: 1px solid blue;
+  }
+
+  .home_s2_card--featured {
+    width: 90%;
+    max-width: 380px;
+    min-height: 300px;
+  } 
+}
+
+@include para-escritorio{
+
+  .home_s2_cards_container{
+
+    // En tablet horizontal todavía podemos mantener las 3 tarjetas en fila (row)
+    display: flex;
+      flex-direction: row; 
+      justify-content: center;
+      align-items: stretch; // Para que todas las tarjetas tengan el mismo alto
+      gap: 40px;            // Reducimos el espacio entre ellas (en desktop era 30px)
+      //padding: 40px 20px;   // Reducimos el padding lateral para ganar espacio
+      width: 100%;
+  }
+
+  .home_s2_card--featured{
+
+      width: 23%;
+      
+
+      //border: 1px solid green;
+      transform: scale(1.05) translateY(-20px); // Un pequeño realce
+      
+      &:hover {
+        transform: scale(1.08) translateY(-10px);
+      }
+  }
+
+
+}
+
+
+
+
+// ==========================================================================
+// HOME — SECCIÓN 3
+// ==========================================================================
+
+
+.padre_contendor_home_seccion_3 {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  text-align: center;
+}
+
+.home_s3__titulo {
+  font-family: 'Arlon', sans-serif;
+  font-weight: 400;
+  color: #000;
+  margin: 0;
+}
+
+.home_s3__video-wrapper {
+  margin: 0 auto;
+  line-height: 0;
+  
+  .home_s3__video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.btn-outline {
+    background-color: #FF6B6B;
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    &:hover {
+      background-color: #fa5252;
+      transform: scale(1.05);
+    }
+}
+
+// ==========================================================================
+// RESPONSIVE POR MIXINS
+// ==========================================================================
+
+@include para-escritorio {
+
+  .padre_contendor_home_seccion_3 {
+    padding: 80px 20px;
+    gap: 50px;
+  }
+  .home_s3__titulo {
+    font-size: 40px;
+    line-height: 57.6px;
+    max-width: 1162px;
+    margin-bottom: 20px;
+  }
+  .home_s3__video-wrapper {
+    width: 80%;
+    max-width: 900px;
+  }
+  .btn-outline {
+    padding: 16px 45px;
+    font-size: 18px;
+  }
+}
+
+@include para-tablet-horizontal {
+
+  .padre_contendor_home_seccion_3 {
+    padding: 60px 20px;
+    gap: 40px;
+  }
+  .home_s3__titulo {
+    font-size: 34px;
+    line-height: 45px;
+    max-width: 800px;
+  }
+  .home_s3__video-wrapper {
+    width: 85%;
+    max-width: 750px;
+  }
+
+   .btn-outline {
+    padding: 16px 45px;
+    font-size: 18px;
+  }
+}
+
+@include para-tablet-vertical {
+
+  .padre_contendor_home_seccion_3 {
+    padding: 50px 20px;
+    gap: 30px;
+  }
+  .home_s3__titulo {
+    font-size: 30px;
+    line-height: 38px;
+    padding: 0 10px;
+  }
+  .home_s3__video-wrapper {
+    width: 90%;
+  }
+  .btn-outline {
+    padding: 14px 35px;
+    font-size: 16px;
+  }
+}
+
+@include para-movil {
+
+  .padre_contendor_home_seccion_3 {
+    padding: 40px 15px;
+    gap: 25px;
+  }
+  .home_s3__titulo {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .home_s3__video-wrapper {
+    width: 95%; // Casi todo el ancho en móvil
+    .home_s3__video {
+      border-radius: 16px; // Bordes un poco más pequeños para pantallas pequeñas
+    }
+  }
+  .btn-outline {
+    padding: 12px 30px;
+    font-size: 15px;
+    height: 50px;
+    // width: 80%; // Botón más ancho para facilitar el clic táctil
+  }
+}
+
+
+// ==========================================================================
+// HOME — SECCIÓN 4 (GALERÍA VERTICAL)
+// ==========================================================================
+.home_s4 {
+  padding: 80px 0;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.home_s4__header {
+  
+
+  @include para-escritorio{
+    display: flex;
+    flex-direction: row; // Columnas una al lado de la otra
+    justify-content: space-between;
+    align-items: flex-start;
+    
+    // Requisito: Espacio hacia la izquierda de 64px
+    padding-left: 64px; 
+    padding-right: 64px;
+    margin-bottom: 50px;
+    gap: 40px;
+
+    //border: 1px solid blue;
+  }
+
+  @include para-tablet-vertical {
+    
+    flex-direction: column; // En tablets/móvil se apilan
+    padding-left: 64px;
+    padding-right: 20px;
+    //border: 1px solid red;
+
+    display: flex;
+
+  }
+
+  @include para-tablet-horizontal{
+    display: flex;
+    flex-direction: column; // Columnas una al lado de la otra
+    justify-content: space-between;
+    align-items: flex-start;
+    
+    // Requisito: Espacio hacia la izquierda de 64px
+    padding-left: 64px; 
+    padding-right: 64px;
+    margin-bottom: 50px;
+    gap: 40px;
+
+    //border: 1px solid blue;
+  }
+
+  @include para-movil{
+
+       display: flex;
+    flex-direction: column; // Columnas una al lado de la otra
+    justify-content: space-between;
+    align-items: flex-start;
+    
+    // Requisito: Espacio hacia la izquierda de 64px
+    //padding-left: 64px; 
+    //padding-right: 20px;
+    margin-bottom: 50px;
+    margin-top: 100px;
+    margin-left: 20px;
+    margin-right: 20px;
+    //gap: 40px;
+
+    //border: 1px solid red;
+  }
+}
+
+.home_s4__header-col-izq {
+  flex: 1;
+
+ // border: 1px solid red;
+
+  @include para-movil{
+
+    margin-top: 20px;
+    margin-bottom: 50px;
+  }
+}
+
+.home_s4__titulo {
+  
+
+  @include para-movil{
+    font-family: 'Comfortaa', sans-serif;
+  font-size: 35px; // Tamaño según tu requerimiento anterior
+  //font-weight: 700;
+  line-height: 1.1; // Interlineado cerrado como en la imagen
+  color: #FA8072; // Color Salmón de la imagen
+  margin: 0;
+  text-align: left;
+
+  width: 100%;
+  }
+
+  @include para-tablet-vertical{
+      font-family: 'Arlon', sans-serif;
+      font-size: 45px; // Tamaño según tu requerimiento anterior
+      //font-weight: 700;
+      line-height: 1.1; // Interlineado cerrado como en la imagen
+      color: #FA8072; // Color Salmón de la imagen
+      margin: 0;
+      text-align: left;
+
+      width: 100%;
+  }
+
+  @include para-tablet-horizontal{
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 45px; // Tamaño según tu requerimiento anterior
+      //font-weight: 700;
+      line-height: 1.1; // Interlineado cerrado como en la imagen
+      color: #FA8072; // Color Salmón de la imagen
+      margin: 0;
+      text-align: left;
+
+      width: 100%;
+  }
+
+  @include para-tablet-vertical{
+ 
+    font-family: 'Comfortaa', sans-serif;
+      font-size: 45px; // Tamaño según tu requerimiento anterior
+      //font-weight: 700;
+      line-height: 1.1; // Interlineado cerrado como en la imagen
+      color: #FA8072; // Color Salmón de la imagen
+      margin: 0;
+      text-align: left;
+      
+      width: 400px;
+      
+      //border: 1px solid red;
+      color: #FA8072; // Color Salmón de la imagen
+  }
+
+  @include para-tablet-horizontal{
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 45px; // Tamaño según tu requerimiento anterior
+      //font-weight: 700;
+      line-height: 1.1; // Interlineado cerrado como en la imagen
+      color: #FA8072; // Color Salmón de la imagen
+      margin: 0;
+      text-align: left;
+      
+      width: 400px;
+      
+      //border: 1px solid red;
+      color: #FA8072; // Color Salmón de la imagen
+  }
+
+  @include para-escritorio{
+
+
+
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 45px; // Tamaño según tu requerimiento anterior
+      //font-weight: 700;
+      line-height: 1.1; // Interlineado cerrado como en la imagen
+      color: #FA8072; // Color Salmón de la imagen
+      margin: 0;
+      text-align: left;
+
+      width: 55%;
+      //border: 1px solid red;
+      
+
+      //border: 1px solid red;
+  }
+
+  //border: 1px solid red;
+}
+
+.home_s4__header-col-der {
+  flex: 1;
+  width: 100%; // Evita que el texto se estire demasiado a lo ancho
+  display: flex;
+  flex-direction: column;
+  // gap: 12px; // Espacio entre el párrafo y la negrita
+
+  //font-size: 18px;
+
+  //border: 1px solid red;
+
+
+
+  @include para-movil {
+    text-align: left;
+    
+    // 1. OCULTAMOS LOS BR: Esto hace que el texto fluya 
+    // naturalmente como un párrafo normal en el celular.
+    .br-desktop {
+      display: none; 
+    }
+
+    // 2. AJUSTE DE TEXTO PARA MÓVIL (según Imagen 2)
+    p {
+      font-size: 18px; // Un poco más pequeño para que quepa mejor
+      line-height: 27px; // Interlineado más compacto
+      color: #333;
+    }
+
+    strong {
+      display: block; // Asegura que la negrita empiece en su propia línea
+      margin-top: 10px;
+      font-size: 17px;
+    }
+  }
+
+  @include para-tablet-horizontal{
+    font-size: 18px ;
+
+      //border: 1px solid red;
+  }
+
+  @include para-tablet-vertical{
+
+    margin-top: 40px;
+    //border: 1px solid red;
+  }
+
+  @include para-escritorio{
+    
+    p {
+       width: 100%;
+    margin: 0;
+    text-align: justify;      // <--- ESTA ES LA CLAVE para ocupar todo el ancho
+    text-justify: inter-word; // Mejora el espaciado entre palabras en algunos navegadores
+    margin-left: 18%;
+  }
+  }
+}
+
+.home_s4__descripcion {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  margin: 0;
+}
+
+.home_s4__cta {
+  font-size: 16px;
+  font-weight: 800; // Negrita intensa
+  color: #000;
+  display: block; // Asegura que ocupe su propio renglón al final
+}
+
+// --- AJUSTE PARA LA GALERÍA ---
+// Para que la galería ignore el padding de 64px del contenedor padre y se vea de borde a borde
+.home_s4__galeria-container {
+  margin-top: 20px;
+
+}
+
+
+
+.home_s4__galeria-container {
+
+
+
+  @include para-movil{
+     // Mantenemos el efecto Full Width para que las fotos fluyan por toda la pantalla
+    width: 50vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 112px;
+    
+    display: flex;
+    //flex-direction: column;
+    gap: 16px; // Espacio entre la fila 1 y fila 2
+    padding: 20px 0;
+
+    //border: 1px solid red;
+  }
+
+  @include para-escritorio{
+    // Mantenemos el efecto Full Width para que las fotos fluyan por toda la pantalla
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 112px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Espacio entre la fila 1 y fila 2
+    padding: 20px 0;
+  }
+
+  @include para-tablet-horizontal{
+      // Mantenemos el efecto Full Width para que las fotos fluyan por toda la pantalla
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 112px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Espacio entre la fila 1 y fila 2
+    padding: 20px 0;
+  }
+
+  @include para-tablet-vertical{
+      // Mantenemos el efecto Full Width para que las fotos fluyan por toda la pantalla
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 112px;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Espacio entre la fila 1 y fila 2
+    padding: 20px 0;
+  }
+
+  /* Degradados laterales para suavizar el flujo de las fotos
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 15vw;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+  }
+  &::before { left: 0; background: linear-gradient(to right, white 10%, rgba(255,255,255,0)); }
+  &::after { right: 0; background: linear-gradient(to left, white 10%, rgba(255,255,255,0)); }
+
+  */
+}
+
+.home_s4__galeria-track {
+
+
+  &--reversa {
+    animation-direction: reverse !important;
+  }
+
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  @include para-escritorio{
+
+    display: flex;
+    width: max-content;
+    gap: 16px; // Gap exacto solicitado entre fotos
+    animation: scroll-horizontal 45s linear infinite;
+  }
+
+  @include para-tablet-horizontal{
+      display: flex;
+    width: max-content;
+    gap: 16px; // Gap exacto solicitado entre fotos
+    animation: scroll-horizontal 45s linear infinite;
+  }
+
+  @include para-tablet-vertical{
+    display: flex;
+    width: max-content;
+    gap: 16px; // Gap exacto solicitado entre fotos
+    animation: scroll-horizontal 45s linear infinite;
+  }
+
+  @include para-movil{
+    
+    display: flex;
+    width: max-content;
+    gap: 16px; // Gap exacto solicitado entre fotos
+    animation: scroll-horizontal 45s linear infinite;
+  }
+}
+
+.home_s4__galeria-item {
+  // --- MEDIDAS SOLICITADAS ---
+  width: 300px;
+  height: 400px;
+  flex-shrink: 0;
+  
+  border-radius: none; // Bordes definidos
+  overflow: hidden;
+  background-color: white;
+ // box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  //border: 1px solid #c70a0a; // Un borde muy fino para dar definición
+
+  @include para-movil{
+    width: 400px;
+    height: 550px;
+  }
+}
+
+.home_s4__imagen {
+  width: 100%;
+  height: 100%;
+  
+  /* 
+     IMPORTANTE: 
+     Al ser tan alta (600px), 'cover' es obligatorio para que no queden 
+     espacios en blanco. Asegúrate de que las fotos tengan buena resolución.
+  */
+  object-fit: cover; 
+  object-position: center; 
+  
+  transition: transform 0.7s ease;
+
+  &:hover {
+    transform: scale(1.1); // Zoom sutil al pasar el mouse
+  }
+}
+
+/*
+// --- RESPONSIVIDAD PARA MÓVILES ---
+@media (max-width: 768px) {
+  .home_s4__galeria-item {
+    // En móviles reducimos proporcionalmente para que no ocupe toda la pantalla 
+    width: 200px;
+    height: 400px;
+  }
+  
+  .home_s4__galeria-track {
+    gap: 15px; // Gap más pequeño en móviles
+    animation-duration: 25s; // Un poco más rápido por ser items pequeños
+  }
+}
+
+*/
+
+
+
+// Animación de desplazamiento
+@keyframes scroll-horizontal {
+  0% { transform: translateX(0); }
+  100% { 
+    /* El ajuste de -15px es la mitad del gap de 30px */
+    transform: translateX(calc(-50% - 15px)); 
+  }
+}
+// ==========================================================================
+// HOME — SECCIÓN 5 (Preguntas Frecuentes) - CLEAN VERSION
+// ==========================================================================
+
+.layout-pagina__seccion--cinco {
+  background: #ffffff;
+} 
+
+.padre_contendor_home_seccion_5 {
+
+  max-width: 1400px;
+  //margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  background-color: #ffffff;
+  //padding: 60px 20px;
+  height: auto; // Dinámico para que no se corte el contenido
+  min-height: 500px;
+
+   box-sizing: border-box;
+  //padding: 0 64px; 
+
+  //border: 1px solid red;
+
+  @include para-escritorio {
+
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+
+
+
+    margin-left: 64px;
+    margin-right: 64px;
+    margin-top: 112px;
+    margin-bottom: 112px;
+    //padding-top: 112px;
+    
+  }
+
+  @include para-tablet-horizontal{
+     flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+
+
+
+    margin-left: 64px;
+    margin-right: 64px;
+    margin-top: 112px;
+    margin-bottom: 112px;
+    //padding-top: 112px;
+  }
+
+  @include para-tablet-vertical {
+
+    padding-top: 112px;
+
+    // border: 1px solid red; 
+
+    margin: 0 64px; 
+
+  }
+
+  @include para-movil {
+    padding: 20px;
+
+    margin-top: 112px;
+    margin-bottom: 112px;
+
+     
+  }
+}
+
+// --- Columna Izquierda ---
+.home_s5__info {
+  width: 100%; // Ocupa todo el ancho en móvil
+
+  @include para-escritorio {
+    width: 35%;
+    position: sticky; 
+    top: 120px;
+  }
+}
+
+.home_s5__titulo {
+  // 1. Estilo de Fuente (Arlon Bold)
+  font-family: 'Arlon', sans-serif;
+
+  color: #000000;
+  text-align: left;
+
+   font-family: 'Arlon', sans-serif; 
+    font-weight: 500 !important; 
+    
+    margin: 0;
+   
+
+
+  // 2. Ocupar todo el ancho (Prioridad)
+  width: 100% !important;
+  max-width: none !important;
+  display: block;
+
+  // 3. Medidas para Móvil
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+  text-wrap: balance;
+
+  // 4. Medidas para Escritorio
+  @include para-escritorio {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+}
+
+// --- Columna Derecha (Acordeón) ---
+.home_s5__acordeon {
+  width: 100%;
+
+  @include para-escritorio {
+    width: 55%;
+  }
+}
+
+.home_s5__faq-item {
+  border-top: 1.5px solid #000; 
+  
+  &:last-child {
+    border-bottom: 1.5px solid #000;
+  }
+
+  // --- EFECTO DE APERTURA (Funcionamiento Prioritario) ---
+  &.active {
+    .home_s5__faq-icono {
+      transform: rotate(180deg); // Gira la flecha
+    }
+    .home_s5__faq-contenido {
+      grid-template-rows: 1fr; // Abre el contenido suavemente
+      padding-bottom: 24px;
+    }
+  }
+}
+
+.home_s5__faq-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.home_s5__faq-pregunta {
+  font-family: 'Arlon', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700; // Bold para la pregunta
+  color: #000;
+  line-height: 1.3;
+}
+
+.home_s5__faq-icono {
+  transition: transform 0.4s ease;
+  display: flex;
+  align-items: center;
+  margin-left: 15px;
+}
+
+// --- Animación Fluida del Texto ---
+.home_s5__faq-contenido {
+  display: grid;
+  grid-template-rows: 0fr; // Cerrado por defecto
+  transition: grid-template-rows 0.4s ease, padding 0.4s ease;
+  overflow: hidden;
+}
+
+.home_s5__faq-texto {
+  min-height: 0; // Necesario para que el efecto grid funcione
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+
+// ==========================================================================
+// HOME — SECCIÓN 6 (Testimonios) - REFACTORED RESPONSIVE
+// ==========================================================================
+
+.layout-pagina__seccion--media {
+  // Ajustes base
+}
+
+.home_s6 {
+
+  // 1. CONFIGURACIÓN DEL FONDO
+  background-image: url('../../assets/home_s1_s2_fondo_blanco_perritos.png'); 
+ // background-size: 0.5%; // Más grande en móvil para que se vea
+  background-position: center center;
+  background-repeat: repeat;
+  //background-size: 10%;
+  width: 100%;
+  //min-height: 30vh; 
+  margin-top: -30px; // Solapamiento menor en móvil
+  overflow: visible; 
+  padding: 40px 15px; // Padding reducido para móviles
+  background-color: #fff;
+
+  // MIXIN PARA TELÉFONO (Asumiendo nombre estándar)
+  @include para-movil {
+    padding: 60px 20px;
+    background-size: 100%;
+
+     width: 100% !important;   // La tarjeta ocupa todo el ancho visible
+    flex: 0 0 100% !important;
+    margin-right: 20px;       // Espacio fijo entre tarjetas en móvil
+    height: auto;             // Permite que crezca según el texto
+    min-height: 250px;
+  }
+
+  @include para-escritorio {
+
+    margin-top: -80px; 
+    margin-bottom: 100px;
+
+    padding: 100px; 
+
+    background-size: 60%;
+
+    height: 100vh;
+
+    //border: 1px solid red;
+  } 
+
+  @include para-tablet-vertical{
+     background-size: 60%;
+   
+  }
+
+  @include para-tablet-horizontal{
+    background-size: 60%;
+  }
+}
+
+.padre_contendor_home_seccion_6 {
+  
+  //height: auto; 
+  //margin-top: 50px;
+
+  //padding: 0;
+
+  
+
+  @include para-escritorio {
+
+    height: 700px; // Se mantiene en escritorio si es necesario
+    //margin-top: 112px;
+    margin-left: 64px;
+    padding-top: 112px;
+    //padding-bottom: 112px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    //border: 1px solid red;
+  } 
+
+  @include para-movil {
+    // margin-top: 30px; // Menos espacio en móvil
+    margin-left: 20px;   // Sin margen lateral en móvil
+
+    padding-top: 50px;
+  }
+
+  @include para-tablet-vertical{
+      padding-top: 112px;
+      padding-left: 64px;
+  }
+
+  @include para-tablet-horizontal{
+     padding-left: 64px;
+     padding-top: 112px;
+  }
+
+
+}
+
+.home_s6__header {
+  margin-bottom: 30px;
+  
+
+  .home_s6__titulo {
+
+    font-family: 'Arlon', sans-serif; 
+    font-weight: 500 !important; 
+    color: #000;
+    margin: 0;
+    text-align: left;
+
+    
+
+  
+
+    //border: 1px solid blue;
+
+    
+    @include para-escritorio {
+      font-size: 2.5rem;
+      width: 45%;
+    }
+
+    @include para-tablet-vertical{
+      font-size: 2.5rem;
+      width: 60%;
+      //margin-left: 64px;
+      // border: 1px solid red;
+      
+    }
+  }
+}
+
+// Ventana del slider
+.home_s6__slider-wrapper {
+  width: 100%;
+  overflow: hidden; 
+  padding: 10px 0; 
+}
+
+.home_s6__track {
+
+  display: flex;
+  flex-direction: row;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+
+  //border: 1px solid blue;
+
+ 
+
+  @include para-escritorio{
+     height: 600px;
+  }
+
+  @include para-tablet-vertical{
+    height: auto;
+  }
+}
+
+// Tarjeta individual
+.home_s6__card {
+  // RESPONSIVE: En móvil ocupará casi todo el ancho de la pantalla
+  width: 280px; 
+  flex: 0 0 280px;
+  margin-right: 20px; 
+
+  height: auto; // Que crezca según el texto
+  min-height: 300px;
+  
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #000;
+  border-radius: 25px; // Un poco menos curvo en móvil
+  background-color: #fff;
+  box-sizing: border-box;
+
+  @include para-escritorio {
+    width: 405px;
+    flex: 0 0 405px;
+    height: 260px;
+    margin-right: 30px; 
+    border-radius: 35px;
+  }
+
+  @include para-tablet-vertical{
+    height: 50px;
+  }
+}
+
+.home_s6__card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+
+  @include para-escritorio {
+    padding: 30px;
+  }
+}
+
+.home_s6__quote {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  
+  @include para-escritorio {
+    font-size: 1.05rem;
+    -webkit-line-clamp: 6;
+  }
+}
+
+// ==========================================================================
+// CONTROLES DEL SLIDER (Paginación y Flechas)
+// ==========================================================================
+.home_s6__controls {
+  @include para-movil {
+    display: none !important; // Desaparecen botones y paginación
+  }
+}
+
+// 2. Preparamos el contenedor para el scroll táctil
+.home_s6__slider-wrapper {
+  @include para-movil {
+    overflow-x: auto;         // Habilita el scroll horizontal
+    scroll-snap-type: x mandatory; // Hace que las tarjetas se "ajusten" al soltarlas
+    -webkit-overflow-scrolling: touch; // Suavidad en iOS
+    padding-bottom: 20px;     // Espacio para que no se corte la sombra
+    
+    // Ocultar la barra de scroll visualmente (opcional)
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+// 3. Desactivamos el movimiento por JS en móvil para usar el dedo
+.home_s6__track {
+  @include para-movil {
+    // IMPORTANTE: El !important es necesario para anular el style inline de React
+    transform: none !important; 
+    width: auto;
+    display: flex;
+    gap: 15px; // Espacio entre tarjetas
+    padding-right: 20px; // Espacio al final del scroll
+  }
+}
+
+// 4. Ajustamos la tarjeta para que se vea bien al scrollear
+.home_s6__card {
+  @include para-movil {
+    // Hacemos que la tarjeta ocupe gran parte del ancho pero deje ver un pedazo de la siguiente
+    width: 85vw !important; 
+    flex: 0 0 85vw !important;
+    
+    scroll-snap-align: center; // La tarjeta se centra al deslizar
+    margin-right: 0; // Usamos el gap del track en su lugar
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+// Contenedor de las flechas
+.home_s6__arrows {
+  display: flex;
+  gap: 16px; // Espacio entre las dos flechas
+
+  // border: 1px solid blue;
+  
+  @include para-escritorio {
+    gap: 12px;
+    display: flex;
+    justify-content: end;
+
+    margin-right: 70px;
+  }
+
+  @include para-tablet-vertical{
+    gap: 12px;
+    display: flex;
+    justify-content: end;
+
+    // margin-right: 10px;
+
+    //border: 1px solid blue;
+    
+  }
+
+  @include para-tablet-horizontal{
+    gap: 12px;
+    display: flex;
+    justify-content: end;
+    margin-right: 70px;
+  }
+}
+
+// El botón circular
+.home_s6__arrow-btn {
+  // Reset de estilos de botón
+  appearance: none;
+  background-color: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 50%;
+  cursor: pointer;
+  
+  // Tamaño óptimo para móvil (Touch target)
+  width: 50px;
+  height: 50px;
+  
+  // Centrado del SVG
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  // Transiciones suaves
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke: #000000; // Color de la flecha
+    transition: stroke 0.3s ease;
+  }
+
+  // Estado Hover (Solo en dispositivos que permiten hover)
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: #000000;
+      transform: scale(1.05);
+      
+      svg {
+        stroke: #ffffff; // La flecha se vuelve blanca
+      }
+    }
+  }
+
+  // Estado Activo (Cuando se presiona)
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+    background-color: #333;
+  }
+
+  // Estado Deshabilitado (Cuando llegas al final o inicio)
+  &:disabled {
+    opacity: 0.15;
+    cursor: not-allowed;
+    border-color: #999;
+    
+    svg {
+      stroke: #999;
+    }
+  }
+
+  @include para-escritorio {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+// Estilo para los Puntos (Pagination dots) para que combinen
+.home_s6__pagination {
+
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+ 
+
+  //border: 1px solid red;
+
+  @include para-escritorio{
+    
+     margin-top: 10px;
+  }
+
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+
+    &.active {
+      background-color: #000000;
+      width: 25px; // Efecto de pastilla para el punto activo
+      border-radius: 10px;
+    }
+    
+    &:hover:not(.active) {
+      background-color: #bbb;
+    }
+  }
+}
+
+/* 
+.home_s6__titulo {
+    // 1. Fuente y Grosor
+    font-family: 'Arlon', sans-serif;
+    font-weight: 700; // 'Bold' según tu configuración
+    
+    // 2. Color (en la imagen se ve un negro puro o casi puro)
+    color: #000000;
+
+    // 3. Ajustes de la tipografía (Clave para que se vea como la imagen)
+    line-height: 1.1;       // Interlineado muy cerrado como en la captura
+    letter-spacing: -0.04em; // Letras más juntas para ese look premium
+    
+    // 4. Tamaño responsivo
+    font-size: 32px; // Tamaño para móvil
+    
+    @include para-escritorio {
+      font-size: 48px; // Tamaño para PC
+      max-width: 800px; // Limitamos el ancho para que el texto rompa en 2 o 3 líneas
+    }
+
+    // Opcional: Si quieres que "Hemovital" o el final no quede huérfano
+    text-wrap: balance; 
+  } 
+*/

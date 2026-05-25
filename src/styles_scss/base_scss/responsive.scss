@@ -1,0 +1,51 @@
+@use '../base_scss/variables' as *;
+
+
+// =========================
+// MÓVIL
+// 0px → 550px
+// =========================
+
+@mixin para-movil {
+  @media (max-width: $ancho-maximo-movil) {
+    @content;
+  }
+}
+
+
+// =========================
+// TABLET VERTICAL
+// 551px → 900px
+// =========================
+
+@mixin para-tablet-vertical {
+  @media (min-width: #{$ancho-maximo-movil + 1px})
+    and (max-width: $ancho-maximo-tablet) {
+    @content;
+  }
+}
+
+
+// =========================
+// TABLET HORIZONTAL
+// 901px → 1000px
+// =========================
+
+@mixin para-tablet-horizontal {
+  @media (min-width: #{$ancho-maximo-tablet + 1px})
+    and (max-width: 1400px) {
+    @content;
+  }
+}
+
+
+// =========================
+// ESCRITORIO
+// 1001px → infinito
+// =========================
+
+@mixin para-escritorio {
+  @media (min-width: 1401px) {
+    @content;
+  }
+}
